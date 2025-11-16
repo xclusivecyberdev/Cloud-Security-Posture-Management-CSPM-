@@ -1,0 +1,91 @@
+# CSPM Tool Configuration
+
+# AWS Configuration
+aws:
+  region: us-east-1
+  # profile_name: default  # Use AWS CLI profile
+  # access_key: YOUR_ACCESS_KEY  # Or use credentials
+  # secret_key: YOUR_SECRET_KEY
+  services:
+    - s3
+    - iam
+    - ec2
+    - vpc
+    - cost
+
+# Azure Configuration
+azure:
+  subscription_id: YOUR_SUBSCRIPTION_ID
+  # tenant_id: YOUR_TENANT_ID
+  # client_id: YOUR_CLIENT_ID
+  # client_secret: YOUR_CLIENT_SECRET
+  region: eastus
+  services:
+    - storage
+    - compute
+    - network
+    - iam
+
+# GCP Configuration
+gcp:
+  project_id: YOUR_PROJECT_ID
+  # credentials_path: /path/to/service-account-key.json
+  region: us-central1
+  services:
+    - storage
+    - compute
+    - iam
+
+# Scanning Configuration
+scanning:
+  # Schedule scans using cron syntax
+  schedules:
+    aws_daily: "0 2 * * *"      # Daily at 2 AM
+    azure_daily: "0 3 * * *"    # Daily at 3 AM
+    gcp_daily: "0 4 * * *"      # Daily at 4 AM
+    weekly_full: "0 2 * * 0"    # Weekly on Sunday at 2 AM
+
+  # Auto-remediation settings
+  remediation:
+    enabled: false  # Set to true to enable auto-remediation
+    dry_run: true   # Set to false to apply changes
+    auto_approve: false  # Require manual approval
+
+# Reporting Configuration
+reporting:
+  output_dir: reports
+  formats:
+    - json
+    - html
+    - csv
+
+  # Email notifications (optional)
+  email:
+    enabled: false
+    smtp_server: smtp.example.com
+    smtp_port: 587
+    from_address: cspm@example.com
+    to_addresses:
+      - security-team@example.com
+
+# Dashboard Configuration
+dashboard:
+  enabled: true
+  port: 8050
+  host: 0.0.0.0
+
+# Compliance Standards
+compliance:
+  standards:
+    - CIS
+    - NIST
+
+  # Minimum compliance percentage
+  min_compliance_percentage: 80
+
+# Logging Configuration
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: logs/cspm.log
+  max_bytes: 10485760  # 10MB
+  backup_count: 5

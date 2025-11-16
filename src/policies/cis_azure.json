@@ -1,0 +1,66 @@
+{
+  "version": "1.4.0",
+  "standard": "CIS Microsoft Azure Foundations Benchmark",
+  "rules": [
+    {
+      "rule_id": "CIS-AZURE-3.1",
+      "title": "Ensure that 'Secure transfer required' is set to 'Enabled'",
+      "description": "Enable data encryption in transit for Azure Storage Accounts.",
+      "severity": "HIGH",
+      "cloud_provider": "azure",
+      "service": "azure:storage-account",
+      "check_function": "check_encryption_enabled",
+      "remediation": "Enable 'Secure transfer required' on storage accounts",
+      "cis_control": "3.1",
+      "nist_control": "SC-8"
+    },
+    {
+      "rule_id": "CIS-AZURE-3.7",
+      "title": "Ensure that 'Public access level' is set to Private for blob containers",
+      "description": "Disable anonymous access to blob containers and blobs.",
+      "severity": "CRITICAL",
+      "cloud_provider": "azure",
+      "service": "azure:storage-account",
+      "check_function": "check_public_access_blocked",
+      "remediation": "Set public access level to Private for blob containers",
+      "cis_control": "3.7",
+      "nist_control": "AC-3"
+    },
+    {
+      "rule_id": "CIS-AZURE-7.1",
+      "title": "Ensure Virtual Machines are utilizing Managed Disks",
+      "description": "Managed disks are recommended for virtual machines for improved security and management.",
+      "severity": "MEDIUM",
+      "cloud_provider": "azure",
+      "service": "azure:vm",
+      "check_function": "check_managed_disks",
+      "remediation": "Migrate VMs to use managed disks",
+      "cis_control": "7.1",
+      "nist_control": "SC-28"
+    },
+    {
+      "rule_id": "CIS-AZURE-6.1",
+      "title": "Ensure that RDP access is restricted from the internet",
+      "description": "Disable RDP (port 3389) access from the internet.",
+      "severity": "CRITICAL",
+      "cloud_provider": "azure",
+      "service": "azure:nsg",
+      "check_function": "check_public_access_blocked",
+      "remediation": "Restrict RDP access to specific IP addresses",
+      "cis_control": "6.1",
+      "nist_control": "AC-4"
+    },
+    {
+      "rule_id": "CIS-AZURE-6.2",
+      "title": "Ensure that SSH access is restricted from the internet",
+      "description": "Disable SSH (port 22) access from the internet.",
+      "severity": "CRITICAL",
+      "cloud_provider": "azure",
+      "service": "azure:nsg",
+      "check_function": "check_public_access_blocked",
+      "remediation": "Restrict SSH access to specific IP addresses",
+      "cis_control": "6.2",
+      "nist_control": "AC-4"
+    }
+  ]
+}

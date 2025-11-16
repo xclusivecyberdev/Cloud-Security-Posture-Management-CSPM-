@@ -1,0 +1,90 @@
+{
+  "version": "1.4.0",
+  "standard": "CIS AWS Foundations Benchmark",
+  "rules": [
+    {
+      "rule_id": "CIS-AWS-1.4",
+      "title": "Ensure no root account access key exists",
+      "description": "The root account is the most privileged user in an AWS account. AWS Access Keys provide programmatic access to a given AWS account.",
+      "severity": "CRITICAL",
+      "cloud_provider": "aws",
+      "service": "iam:root",
+      "check_function": "check_root_access_keys",
+      "remediation": "Delete root access keys and use IAM users instead",
+      "cis_control": "1.4",
+      "nist_control": "IA-2"
+    },
+    {
+      "rule_id": "CIS-AWS-1.12",
+      "title": "Ensure credentials unused for 90 days or greater are disabled",
+      "description": "AWS IAM users can access AWS resources using different types of credentials. Credentials that have not been used in 90 days should be disabled or removed.",
+      "severity": "MEDIUM",
+      "cloud_provider": "aws",
+      "service": "iam:user",
+      "check_function": "check_unused_credentials",
+      "remediation": "Disable or remove credentials unused for 90+ days",
+      "cis_control": "1.12",
+      "nist_control": "AC-2"
+    },
+    {
+      "rule_id": "CIS-AWS-2.1.1",
+      "title": "Ensure all S3 buckets employ encryption-at-rest",
+      "description": "Amazon S3 default encryption provides a way to set the default encryption behavior for an S3 bucket.",
+      "severity": "HIGH",
+      "cloud_provider": "aws",
+      "service": "s3:bucket",
+      "check_function": "check_encryption_enabled",
+      "remediation": "Enable default encryption (AES-256 or KMS) on S3 buckets",
+      "cis_control": "2.1.1",
+      "nist_control": "SC-28"
+    },
+    {
+      "rule_id": "CIS-AWS-2.1.5",
+      "title": "Ensure that S3 Buckets are configured with 'Block public access (bucket settings)'",
+      "description": "Amazon S3 Block Public Access prevents the application of any settings that allow public access to data within S3 buckets.",
+      "severity": "CRITICAL",
+      "cloud_provider": "aws",
+      "service": "s3:bucket",
+      "check_function": "check_public_access_blocked",
+      "remediation": "Enable S3 Block Public Access at the bucket level",
+      "cis_control": "2.1.5",
+      "nist_control": "AC-3"
+    },
+    {
+      "rule_id": "CIS-AWS-2.2.1",
+      "title": "Ensure EBS volume encryption is enabled",
+      "description": "Elastic Block Store (EBS) supports encryption of EBS data volumes attached to instances.",
+      "severity": "HIGH",
+      "cloud_provider": "aws",
+      "service": "ec2:volume",
+      "check_function": "check_encryption_enabled",
+      "remediation": "Enable EBS volume encryption",
+      "cis_control": "2.2.1",
+      "nist_control": "SC-28"
+    },
+    {
+      "rule_id": "CIS-AWS-5.1",
+      "title": "Ensure no Network ACLs allow ingress from 0.0.0.0/0 to remote server administration ports",
+      "description": "Network ACLs should not have rules that allow unrestricted ingress to remote server administration ports.",
+      "severity": "HIGH",
+      "cloud_provider": "aws",
+      "service": "ec2:security-group",
+      "check_function": "check_public_access_blocked",
+      "remediation": "Remove unrestricted ingress rules from security groups",
+      "cis_control": "5.1",
+      "nist_control": "AC-4"
+    },
+    {
+      "rule_id": "CIS-AWS-3.9",
+      "title": "Ensure VPC flow logging is enabled in all VPCs",
+      "description": "VPC Flow Logs is a feature that enables you to capture information about the IP traffic going to and from network interfaces in your VPC.",
+      "severity": "MEDIUM",
+      "cloud_provider": "aws",
+      "service": "ec2:vpc",
+      "check_function": "check_logging_enabled",
+      "remediation": "Enable VPC Flow Logs for all VPCs",
+      "cis_control": "3.9",
+      "nist_control": "AU-12"
+    }
+  ]
+}

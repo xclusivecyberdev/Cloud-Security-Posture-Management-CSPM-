@@ -1,0 +1,58 @@
+# Cloud Provider SDKs
+boto3==1.34.19
+botocore==1.34.19
+azure-identity==1.15.0
+azure-mgmt-compute==30.5.0
+azure-mgmt-storage==21.1.0
+azure-mgmt-network==25.2.0
+azure-mgmt-authorization==4.0.0
+azure-mgmt-monitor==6.0.2
+azure-mgmt-resource==23.0.1
+google-cloud-storage==2.14.0
+google-cloud-compute==1.16.1
+google-cloud-iam==2.14.1
+google-cloud-asset==3.19.1
+google-auth==2.27.0
+
+# Dashboard and Visualization
+flask==3.0.0
+flask-cors==4.0.0
+plotly==5.18.0
+dash==2.14.2
+dash-bootstrap-components==1.5.0
+
+# Data Processing and Analysis
+pandas==2.1.4
+numpy==1.26.3
+
+# Scheduling and Async
+apscheduler==3.10.4
+celery==5.3.4
+redis==5.0.1
+
+# Configuration and CLI
+pyyaml==6.0.1
+python-dotenv==1.0.0
+click==8.1.7
+colorama==0.4.6
+tabulate==0.9.0
+
+# Reporting and Export
+jinja2==3.1.3
+reportlab==4.0.8
+openpyxl==3.1.2
+
+# Security and Validation
+cryptography==42.0.0
+pydantic==2.5.3
+
+# Utilities
+requests==2.31.0
+python-dateutil==2.8.2
+tqdm==4.66.1
+
+# Testing
+pytest==7.4.4
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+moto==4.2.12

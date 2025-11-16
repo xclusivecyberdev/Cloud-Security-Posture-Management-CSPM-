@@ -1,0 +1,66 @@
+{
+  "version": "1.3.0",
+  "standard": "CIS Google Cloud Platform Foundation Benchmark",
+  "rules": [
+    {
+      "rule_id": "CIS-GCP-5.1",
+      "title": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible",
+      "description": "Cloud Storage buckets should not allow anonymous or public access.",
+      "severity": "CRITICAL",
+      "cloud_provider": "gcp",
+      "service": "gcp:storage-bucket",
+      "check_function": "check_public_access_blocked",
+      "remediation": "Remove allUsers and allAuthenticatedUsers from bucket IAM policies",
+      "cis_control": "5.1",
+      "nist_control": "AC-3"
+    },
+    {
+      "rule_id": "CIS-GCP-5.2",
+      "title": "Ensure that Cloud Storage buckets have uniform bucket-level access enabled",
+      "description": "Uniform bucket-level access disables ACLs and uses only IAM for access control.",
+      "severity": "MEDIUM",
+      "cloud_provider": "gcp",
+      "service": "gcp:storage-bucket",
+      "check_function": "check_uniform_access",
+      "remediation": "Enable uniform bucket-level access",
+      "cis_control": "5.2",
+      "nist_control": "AC-3"
+    },
+    {
+      "rule_id": "CIS-GCP-4.5",
+      "title": "Ensure that 'Enable connecting to serial ports' is not enabled for VM Instance",
+      "description": "Serial port access should be disabled unless required for debugging.",
+      "severity": "MEDIUM",
+      "cloud_provider": "gcp",
+      "service": "gcp:compute-instance",
+      "check_function": "check_serial_port_disabled",
+      "remediation": "Disable serial port access on compute instances",
+      "cis_control": "4.5",
+      "nist_control": "AC-17"
+    },
+    {
+      "rule_id": "CIS-GCP-4.9",
+      "title": "Ensure Compute instances are launched with Shielded VM enabled",
+      "description": "Shielded VMs provide verifiable integrity of instances.",
+      "severity": "MEDIUM",
+      "cloud_provider": "gcp",
+      "service": "gcp:compute-instance",
+      "check_function": "check_shielded_vm",
+      "remediation": "Enable Shielded VM features on compute instances",
+      "cis_control": "4.9",
+      "nist_control": "SI-7"
+    },
+    {
+      "rule_id": "CIS-GCP-1.4",
+      "title": "Ensure that Service Account has no Admin privileges",
+      "description": "Service accounts should follow principle of least privilege.",
+      "severity": "HIGH",
+      "cloud_provider": "gcp",
+      "service": "gcp:service-account",
+      "check_function": "check_least_privilege",
+      "remediation": "Remove admin privileges from service accounts",
+      "cis_control": "1.4",
+      "nist_control": "AC-6"
+    }
+  ]
+}
